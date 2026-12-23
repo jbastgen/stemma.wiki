@@ -18,7 +18,23 @@ goes back.
 ![A picture before and after the change](https://raw.githubusercontent.com/jbastgen/stemma/main/screenshots/28-diff-picture-before-after.png)
 
 **Pictures.** A PNG, JPEG, GIF or BMP file shows the picture **before and after** with its size in pixels and bytes. Pictures larger than 20 MB, and file
-formats Stemma cannot draw (for example WebP, TIFF and SVG), show a note or the text diff.
+formats Stemma cannot draw (for example WebP, TIFF and SVG), show a note or the text diff. The bar above the pictures chooses how they are compared:
+
+- **Side by side** shows both next to each other; they zoom and move together.
+- **Swipe** puts the new picture over the old one, with a line between them: the old picture is at its left, the new one at its right. Drag the line, or
+  move it with the arrow keys.
+- **Overlay** lays the new picture over the old one; the slider between *Before* and *After* sets how much of it is seen.
+- **Difference** marks the changed pixels in pink, on a faint grey picture of what is the same, and says how many there are. A small change of the colour is
+  paler than a large one. It is not available for pictures of more than 25 million pixels.
+
+![The old and the new picture with the swipe line between them](https://raw.githubusercontent.com/jbastgen/stemma/main/screenshots/58-diff-picture-swipe.png)
+
+Pictures of different size are aligned at the top left. Your choice is kept for the next picture until you quit Stemma; an added or deleted picture has
+only the zoom.
+
+**Fit** shows the whole picture (a small one is not enlarged), **100 %** its own size, and the plus and minus buttons go in steps up to 3200 %, where every
+pixel stays a sharp square. Ctrl with the mouse wheel and a pinch on the touchpad zoom as well. Drag the picture to move it, or use the wheel. With the
+keyboard, once the picture has the focus: `+` and `-` zoom, `0` fits, `1` is 100 %, the arrow keys move.
 
 **Markdown.** The diff of a `.md` file has the tabs **Text** and **Preview** at the bottom; the preview is the rendered document. A link opens in your
 browser only when you click it.

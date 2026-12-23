@@ -3,10 +3,14 @@ with `linux`, `linux-aarch64`, `mac`, `mac-aarch64` for Apple silicon, or `win`)
 
 | System | Start |
 |--------|-------|
-| macOS | `Stemma.app` (the first time: right-click, *Open*; the app is signed ad hoc, see `INSTALL.txt`) |
+| macOS | `Stemma.app` (the first time see below) |
 | Windows | `Stemma\Stemma.exe` |
 | Linux | `Stemma/bin/Stemma` |
 | Any system with Java 21 | `bin/stemma` or `bin\stemma.cmd` |
+
+**The first start on macOS.** Stemma is not notarised by Apple, so macOS blocks the first start and only offers *Done*. Then open *System Settings → Privacy & Security*, scroll
+down to *Security*, press **Open Anyway** beside Stemma and confirm. The button is there for about an hour after the blocked start. On macOS 14 and older a
+right click on `Stemma.app` and *Open* is enough.
 
 The application has its own Java runtime, so Java does not have to be installed. Stemma is **portable**: it keeps its settings, the list of repositories
 and its logs in one folder next to the application and writes nothing to your home directory (see [section 20](https://github.com/jbastgen/stemma/wiki/Where-Stemma-keeps-its-files)).

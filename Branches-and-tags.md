@@ -20,6 +20,11 @@ working tree without changes). Until you commit, a line above the history says t
 it (also on the remote) and **reset** the branch to it. **Push all tags** is in the menu of the **Push** button. *Check which tags are on origin* asks the remote once
 and marks the tags that exist only on your computer with *local only*.
 
+**Signed tags** (with the system Git). When signing is set up as for commits (see *Sign-off and signature* above), **Create tag**, *Finish release…* and *Finish hotfix…* have
+the box **Sign this tag**. It is ticked by itself when `tag.gpgsign` is `true` in the Git configuration; unticking it leaves this one tag unsigned. A signed tag always
+has a message: without one it gets its own name. The details of a commit then have a line **tag** with the result of the check, in the same words as for a signed
+commit; **Bad signature** means that the tag was changed after signing. The built-in Git shows that a tag is signed, but can neither sign nor check it.
+
 ---
 
 [← Making a commit](https://github.com/jbastgen/stemma/wiki/Making-a-commit) · [User guide](https://github.com/jbastgen/stemma/wiki/User-guide) · [Working with remotes →](https://github.com/jbastgen/stemma/wiki/Working-with-remotes)

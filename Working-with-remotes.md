@@ -72,6 +72,10 @@ browser; GitLab shows the conversation only to signed-in people. The tab is show
 updates all of them, opens it as a repository of its own or in the file manager, and copies its address. *Repository → Submodules and worktrees → Update submodules* does
 `git submodule update --init --recursive` with a progress window.
 
+- **Update to the newest commit** (menu of a submodule, or *Update submodules to the newest commits* in *Repository → Submodules and worktrees* for all; with the
+  system Git) fetches the submodule and checks out the newest commit of the branch it follows: the one named as `branch` in `.gitmodules`, else the default branch of its
+  remote. The submodule then shows *other commit*: commit that change to keep it, or choose *Update to the recorded commit* to go back. Files you changed are kept, and
+  when a submodule has commits that are on no branch, nothing is moved and Stemma names it.
 - **Add submodule…** (*Repository → Submodules and worktrees*, or the menu of a submodule) asks for the address and a folder (left empty, it gets the name of the repository), clones it and
   stages the folder and `.gitmodules`: commit them to keep the submodule. An address such as `../library.git` is relative to the one of this repository.
 - **Remove submodule…** takes the folder and its entry in `.gitmodules` out and stages that. Commits made in the submodule stay in `.git/modules`.
@@ -85,9 +89,24 @@ checked out. *Repository → Submodules and worktrees → Add worktree…* (or *
 folder, next to the repository by default; the message offers to open it. A repository with worktrees has a **Worktrees** section in the side
 panel: a double click opens one as a repository of its own, the menu shows it in the file manager or removes it (the branch stays).
 
-**Git LFS** (with the system Git and the `git-lfs` program). *Repository → Tools → Git LFS files…* lists the files Git LFS tracks, whether their content
-is downloaded or only the pointer is there, and who holds a lock on them. A right click locks a file on the server, unlocks your own lock, or
-forces someone else's open (when the server allows it). Without `git-lfs` the entry says what is needed.
+- **Move worktree…** moves the folder with everything in it, also changes that are not committed. The new folder must not exist yet. A worktree with submodules cannot be moved.
+- **Lock worktree…** keeps it from being moved, removed or cleaned up, by Stemma and by Git, until **Unlock worktree**; a reason is optional. Good for one on a disk that is not always connected.
+- **Clean up worktrees…** (also in *Repository → Submodules and worktrees*) names the worktrees whose folder is *gone* and lets Git forget them. Their branches stay; locked ones are kept.
+
+**Git LFS** (with the system Git and the `git-lfs` program) keeps large files on a server of their own and only a small *pointer* in the history.
+*Repository → Tools → Git LFS files…* lists the files Git LFS tracks, whether their content is downloaded or only the pointer is there, and who holds a
+lock on them. Without `git-lfs` the entry says what is needed.
+
+![The Git LFS window with patterns, files and locks](https://raw.githubusercontent.com/jbastgen/stemma/main/screenshots/59-git-lfs.png)
+
+- **Track** a pattern such as `*.psd` or `video/**`: it is written to `.gitattributes`, and Git LFS is set up in this repository if it is not. With *Also convert the files that are committed already* those files are staged in their new form, for you to commit; files with changes that are not staged are left alone. Older commits stay as they are, so the history does not get smaller. The cross on a pattern ends it.
+- **Set up Git LFS** is offered when the filters are missing in this repository; without them Git would store the contents itself. A hook of your own is not replaced: Git LFS then says what to add to it.
+- **Download contents** gets everything that is only a pointer here; *Download the content* in the menu of a file gets that one.
+- **Remove old contents** frees room on this computer: contents of older commits go when they are pushed and the server confirms that it still has them.
+- A right click **locks** a file on the server, **unlocks** your own lock, or forces someone else's open (when the server allows it).
+
+The built-in Git has no LFS window, but it uses the filters that are set up when it stages or checks out a file. If it cannot find `git-lfs`, staging such a file fails with a
+message, and nothing wrong gets into the history.
 
 ---
 
