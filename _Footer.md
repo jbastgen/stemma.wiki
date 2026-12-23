@@ -1,0 +1,1 @@
+[Downloads](https://github.com/jbastgen/stemma/releases) · [Changelog](https://github.com/jbastgen/stemma/blob/main/CHANGELOG.md) · [Licence](https://github.com/jbastgen/stemma/blob/main/LICENSE.txt) · [Report a problem](https://github.com/jbastgen/stemma/issues)
