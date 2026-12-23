@@ -45,10 +45,10 @@ names another address; *Help → Check for updates* looks at once. Development b
 yes**. If you do, then once a day it sends one small message: a **random installation id**, the **version** and the **build number** (shown in *About*). The server adds the date and
 the **country**, which it finds from the IP address of your computer. The application does not store the address; the web server's log keeps it for 30 days. Nothing else is sent: no names,
 no repositories, no files, nothing about your computer, and nothing about what you do in Stemma. The author uses it to see how many installations are active, in how many countries and on which
-versions.
+versions. Everything is described on the [privacy page of the website](https://www.bastgen.info/stemma/privacy.html).
 
 *Settings → General → Anonymous usage data* switches it on or off at any time, shows the id, and has **Reset id**, which makes a new random id (the old one stays on the server until it is
-deleted after about 13 months). The address of the server can be changed in the settings file (`telemetry.url`), for a server of your own;
+deleted after about 13 months, or on request: send the id to the contact address on the privacy page). The address of the server can be changed in the settings file (`telemetry.url`), for a server of your own;
 only `https` addresses are used. A company can switch it off for every installation with the system property `-Dstemma.telemetry=off` or the
 environment variable `STEMMA_TELEMETRY=off`; the check box is then greyed out and the question is not asked.
 
